@@ -21,7 +21,7 @@
 
 Цель: рабочая навигация с кастомным таб-баром без анимаций.
 
-- [ ] Структура `src/`:
+- [x] Структура `src/`:
 
 ```
 src/
@@ -35,11 +35,11 @@ src/
       GooeyIndicator.tsx      // этап 3: Skia gooey-капля
 ```
 
-- [ ] Bottom Tabs Navigator с пропом `tabBar={(props) => <TabBar {...props} />}`
-- [ ] Демо-экраны: минимальная разметка + цветной фон (чтобы смену табов было видно)
-- [ ] `TabBar`: измерение ширин табов (`onLayout`), передача layout-данных в хук
-
-Коммит: `feat: demo screens + navigation skeleton`
+- [x] Bottom Tabs Navigator с пропом `tabBar={(props) => <TabBar {...props} />}`
+- [x] Демо-экраны: минимальная разметка + цветной фон (чтобы смену табов было видно)
+- [x] `TabBar`: разметка табов, обработка `tabPress`/`tabLongPress`, safe-area инсеты
+  - Измерение ширин табов (`onLayout`) и передача layout-данных — перенесено в этап 2, когда появится индикатор
+  - Дополнительно: установлены `@react-navigation/bottom-tabs` и `@expo/vector-icons`, ESLint мигрирован на flat-конфиг, исправлен `.prettierignore`
 
 ---
 
