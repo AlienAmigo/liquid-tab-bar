@@ -7,7 +7,7 @@
 
 ## 0. Подготовка
 
-- [ ] Создать ветку **`feat/liquid-tab-bar`** от `main` (main остаётся «чистым шаблоном»)
+- [ ] Создать ветку **`feat/liquid-tab-bar`** от `master` (master остаётся «чистым шаблоном»)
 - [ ] Апгрейд до **Expo SDK 58**: `npm install expo@^58`, затем `npx expo install --fix`
 - [ ] Проверить и обновить версии пакетов под SDK 58 (reanimated, gesture-handler, screens, safe-area-context, navigation)
 - [ ] Исправить `babel.config.js`: плагин `react-native-reanimated/plugin` → **`react-native-worklets/plugin`** (в Reanimated 4 ворклеты вынесены в отдельный пакет)
@@ -92,7 +92,7 @@ type IndicatorProps = {
 
 - [ ] `docs/roadmap.md` (этот план) и краткий `README.md`: что изучено, скриншоты/gif
 - [ ] Финальный lint + prettier, чистка неиспользуемого
-- [ ] Мердж `feat/liquid-tab-bar` → `main`
+- [ ] Мердж `feat/liquid-tab-bar` → `master`
 
 ---
 
