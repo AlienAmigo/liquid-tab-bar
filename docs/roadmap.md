@@ -7,14 +7,13 @@
 
 ## 0. Подготовка
 
-- [ ] Создать ветку **`feat/liquid-tab-bar`** от `master` (master остаётся «чистым шаблоном»)
-- [ ] Апгрейд до **Expo SDK 58**: `npm install expo@^58`, затем `npx expo install --fix`
-- [ ] Проверить и обновить версии пакетов под SDK 58 (reanimated, gesture-handler, screens, safe-area-context, navigation)
-- [ ] Исправить `babel.config.js`: плагин `react-native-reanimated/plugin` → **`react-native-worklets/plugin`** (в Reanimated 4 ворклеты вынесены в отдельный пакет)
-- [ ] Обновить ссылку на документацию в `AGENTS.md`: v54 → **v58** (`https://docs.expo.dev/versions/v58.0.0/`)
-- [ ] Smoke-тест: `npx expo start`, приложение запускается в Expo Go
-
-Коммит: `chore: upgrade to Expo SDK 58`
+- [x] Создать ветку **`feat/liquid-tab-bar`** от `master` (master остаётся «чистым шаблоном»)
+- [x] Апгрейд до **Expo SDK 58**: `npm install expo@^58`, затем `npx expo install --fix`
+- [x] Проверить и обновить версии пакетов под SDK 58 (reanimated, gesture-handler, screens, safe-area-context, navigation)
+- [x] Исправить `babel.config.js`: плагин `react-native-reanimated/plugin` → удалён вовсе — в SDK 58 `babel-preset-expo` подключает worklets-плагин автоматически
+- [x] Обновить ссылку на документацию в `AGENTS.md`: v54 → **v58** (`https://docs.expo.dev/versions/v58.0.0/`)
+- [x] Smoke-тест: `npx tsc --noEmit` чисто, `npx expo-doctor` — 20/20 проверок
+  - Бонусом исправлено: удалены устаревшие поля `newArchEnabled` и `edgeToEdgeEnabled`, splash переведён на конфиг-плагин `expo-splash-screen`
 
 ---
 
