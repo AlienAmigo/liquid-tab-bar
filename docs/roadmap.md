@@ -1,0 +1,105 @@
+# План: Liquid Tab Bar
+
+Учебный проект по анимациям в React Native: кастомный таб-бар с «жидким» (gooey) индикатором.
+Стек: **Expo SDK 58, React Native 0.88, Reanimated 4, Gesture Handler, React Navigation 7, Skia (этап 2)**.
+
+---
+
+## 0. Подготовка
+
+- [ ] Создать ветку **`feat/liquid-tab-bar`** от `main` (main остаётся «чистым шаблоном»)
+- [ ] Апгрейд до **Expo SDK 58**: `npm install expo@^58`, затем `npx expo install --fix`
+- [ ] Проверить и обновить версии пакетов под SDK 58 (reanimated, gesture-handler, screens, safe-area-context, navigation)
+- [ ] Исправить `babel.config.js`: плагин `react-native-reanimated/plugin` → **`react-native-worklets/plugin`** (в Reanimated 4 ворклеты вынесены в отдельный пакет)
+- [ ] Обновить ссылку на документацию в `AGENTS.md`: v54 → **v58** (`https://docs.expo.dev/versions/v58.0.0/`)
+- [ ] Smoke-тест: `npx expo start`, приложение запускается в Expo Go
+
+Коммит: `chore: upgrade to Expo SDK 58`
+
+---
+
+## 1. Каркас приложения
+
+Цель: рабочая навигация с кастомным таб-баром без анимаций.
+
+- [ ] Структура `src/`:
+
+```
+src/
+  screens/                    // 3–4 демо-экрана (Home, Search, Favorites, Profile)
+  components/tab-bar/
+    TabBar.tsx                // кастомный tabBar для React Navigation
+    TabItem.tsx               // кнопка таба (иконка + label, onPress)
+    useTabBarAnimation.ts     // хук с анимационной логикой (этап 2–3)
+    indicators/
+      BubbleIndicator.tsx     // этап 2: Reanimated + View
+      GooeyIndicator.tsx      // этап 3: Skia gooey-капля
+```
+
+- [ ] Bottom Tabs Navigator с пропом `tabBar={(props) => <TabBar {...props} />}`
+- [ ] Демо-экраны: минимальная разметка + цветной фон (чтобы смену табов было видно)
+- [ ] `TabBar`: измерение ширин табов (`onLayout`), передача layout-данных в хук
+
+Коммит: `feat: demo screens + navigation skeleton`
+
+---
+
+## 2. Этап 1 — анимированный индикатор (без Skia)
+
+Цель: «плавающий» индикатор-пузырь на чистом Reanimated.
+
+**Архитектурный принцип: логика ≠ рендер.** Вся математика в `useTabBarAnimation`, индикаторы — dumb-компоненты, читающие shared values через единый интерфейс:
+
+```ts
+type IndicatorProps = {
+  x: SharedValue<number>;      // позиция по оси X
+  scale: SharedValue<number>;  // «выпучивание» при перелёте
+  width: number;               // базовая ширина индикатора
+};
+```
+
+- [ ] `useTabBarAnimation(activeIndex, tabLayouts)`:
+  - `useSharedValue` для позиции/масштаба
+  - `withSpring` при смене таба (подобрать damping/stiffness под «жидкое» ощущение)
+  - интерполяция масштаба во время движения (растяжение по направлению движения)
+- [ ] `BubbleIndicator`: `Animated.View` + `useAnimatedStyle` (translateX, scale)
+- [ ] Анимация активного таба: иконка «подпрыгивает», цвет label меняется (интерполяция)
+- [ ] Жесты: реакция на нажатие (`pressProgress` — лёгкий scale-down через `GestureDetector` или Pressable)
+
+Коммит: `feat: animated bubble indicator (Reanimated)`
+
+**Критерий готовности:** индикатор плавно перелетает между табами с пружинкой, активный таб визуально отзывается.
+
+---
+
+## 3. Этап 2 — gooey-капля на Skia
+
+Цель: настоящий «liquid»-эффект — капля, которая тянется и склеивается.
+
+- [ ] Установка: `npx expo install @shopify/react-native-skia` (работает в Expo Go, dev build не нужен)
+- [ ] `GooeyIndicator` — тот же `IndicatorProps`, рендер через Skia:
+  - gooey-приём: круги/пути + blur + контрастный color-фильтр (склейка форм)
+  - деформация пути при движении: «хвост» капли тянется по направлению движения от текущей скорости (shared value velocity)
+  - возврат в круг с пружинкой по прибытию на таб
+- [ ] Замена в `TabBar.tsx`: `<BubbleIndicator>` → `<GooeyIndicator>` (одна строка — логика не тронута)
+- [ ] Полировка: цвета/тени/curve-настройки, 60 fps проверка
+
+Коммит: `feat: gooey Skia indicator`
+
+---
+
+## 4. Финализация
+
+- [ ] `docs/roadmap.md` (этот план) и краткий `README.md`: что изучено, скриншоты/gif
+- [ ] Финальный lint + prettier, чистка неиспользуемого
+- [ ] Мердж `feat/liquid-tab-bar` → `main`
+
+---
+
+## Что изучаем по ходу проекта
+
+| Этап | Темы |
+|---|---|
+| 1 | кастомный `tabBar`, `onLayout`-измерения, React Navigation props |
+| 2 | `useSharedValue`, `withSpring`/`withTiming`, `useAnimatedStyle`, интерполяции, жесты |
+| 3 | Skia: Canvas, Path, фильтры (blur, color matrix), анимация путей от shared values |
