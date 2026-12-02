@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+const TITLE_COLOR = '#0f172a';
+
 type DemoScreenProps = {
   title: string;
   backgroundColor: string;
@@ -22,6 +24,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '600',
-    color: '#0f172a',
+    color: TITLE_COLOR,
   },
 });

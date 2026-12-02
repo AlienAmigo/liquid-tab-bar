@@ -1,10 +1,13 @@
 import { StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { TAB_BAR_CONFIG } from '../config';
 import type { IndicatorProps } from './types';
 
-const HEIGHT = 32;
-// Иконка таба: paddingVertical 10 + половина иконки 12 = центр на 22px от верха
-const TOP = 22 - HEIGHT / 2;
+const { height, color } = TAB_BAR_CONFIG.indicator;
+const { contentPaddingVertical, iconSize } = TAB_BAR_CONFIG.tabItem;
+
+// Центрируем пузырь по иконке: padding контента + половина иконки — это центр иконки от верха
+const TOP = contentPaddingVertical + iconSize / 2 - height / 2;
 
 export default function BubbleIndicator({ x, scale, width }: IndicatorProps) {
   const animatedStyle = useAnimatedStyle(() => ({
@@ -18,8 +21,8 @@ const styles = StyleSheet.create({
   bubble: {
     position: 'absolute',
     top: TOP,
-    height: HEIGHT,
-    borderRadius: HEIGHT / 2,
-    backgroundColor: '#dbeafe',
+    height,
+    borderRadius: height / 2,
+    backgroundColor: color,
   },
 });

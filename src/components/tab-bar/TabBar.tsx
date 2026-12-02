@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import TabItem from './TabItem';
 import BubbleIndicator from './indicators/BubbleIndicator';
+import { TAB_BAR_CONFIG } from './config';
 import { useTabBarAnimation } from './useTabBarAnimation';
 import type { TabLayout } from './useTabBarAnimation';
 
@@ -17,7 +18,8 @@ const TAB_ICONS: Record<string, IoniconsName> = {
   Profile: 'person',
 };
 
-const INDICATOR_WIDTH = 56;
+const { backgroundColor, borderColor, minBottomPadding } = TAB_BAR_CONFIG.bar;
+const { width: indicatorWidth } = TAB_BAR_CONFIG.indicator;
 
 export default function TabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
@@ -40,8 +42,8 @@ export default function TabBar({ state, navigation }: BottomTabBarProps) {
   const indicatorVisible = tabLayouts[state.index] != null;
 
   return (
-    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 8) }]}>
-      {indicatorVisible && <BubbleIndicator x={x} scale={scale} width={INDICATOR_WIDTH} />}
+    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, minBottomPadding) }]}>
+      {indicatorVisible && <BubbleIndicator x={x} scale={scale} width={indicatorWidth} />}
       {state.routes.map((route, index) => {
         const focused = state.index === index;
         const icon = TAB_ICONS[route.name] ?? 'ellipse';
@@ -81,8 +83,8 @@ export default function TabBar({ state, navigation }: BottomTabBarProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: '#ffffff',
+    backgroundColor,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#e2e8f0',
+    borderTopColor: borderColor,
   },
 });

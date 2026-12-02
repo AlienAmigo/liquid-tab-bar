@@ -1,18 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
+import { TAB_BAR_CONFIG } from './config';
 
 export type TabLayout = {
   x: number;
   width: number;
 };
 
-// Пружинка с заметным, но быстро затухающим «жидким» перелётом
-const SPRING_CONFIG = { damping: 15, stiffness: 160, mass: 0.8 };
-
-// Максимальное растяжение индикатора в полёте (доля от ширины)
-const MAX_STRETCH = 0.3;
-// Дистанция (px), на которой растяжение достигает максимума
-const STRETCH_DISTANCE = 250;
+const { spring, maxStretch, stretchDistance } = TAB_BAR_CONFIG.indicator;
 
 /**
  * Вся математика анимации таб-бара. Индикаторы — dumb-компоненты,
@@ -40,7 +35,7 @@ export function useTabBarAnimation(activeIndex: number, tabLayouts: (TabLayout |
       x.value = center;
       initialized.current = true;
     } else {
-      x.value = withSpring(center, SPRING_CONFIG);
+      x.value = withSpring(center, spring);
     }
   }, [layoutX, layoutWidth, x, targetX]);
 
@@ -48,7 +43,7 @@ export function useTabBarAnimation(activeIndex: number, tabLayouts: (TabLayout |
   // По прибытии дистанция → 0 и индикатор пружинит обратно в круг.
   const scale = useDerivedValue(() => {
     const distance = Math.abs(targetX.value - x.value);
-    return 1 + Math.min(distance / STRETCH_DISTANCE, MAX_STRETCH);
+    return 1 + Math.min(distance / stretchDistance, maxStretch);
   });
 
   return { x, scale };
