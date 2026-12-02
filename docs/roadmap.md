@@ -57,13 +57,14 @@ type IndicatorProps = {
 };
 ```
 
-- [ ] `useTabBarAnimation(activeIndex, tabLayouts)`:
+- [x] `useTabBarAnimation(activeIndex, tabLayouts)`:
   - `useSharedValue` для позиции/масштаба
-  - `withSpring` при смене таба (подобрать damping/stiffness под «жидкое» ощущение)
-  - интерполяция масштаба во время движения (растяжение по направлению движения)
-- [ ] `BubbleIndicator`: `Animated.View` + `useAnimatedStyle` (translateX, scale)
-- [ ] Анимация активного таба: иконка «подпрыгивает», цвет label меняется (интерполяция)
-- [ ] Жесты: реакция на нажатие (`pressProgress` — лёгкий scale-down через `GestureDetector` или Pressable)
+  - `withSpring` при смене таба (damping 15 / stiffness 160 / mass 0.8 — упругий перелёт с затуханием)
+  - растяжение через `useDerivedValue`: scaleX от дистанции до цели (max +30%), само возвращается к 1 по прибытии
+- [x] `BubbleIndicator`: `Animated.View` + `useAnimatedStyle` (translateX, scaleX), единый `IndicatorProps` в `indicators/types.ts`
+- [x] Анимация активного таба: иконка «подпрыгивает» (translateY на пружинке с overshoot), цвет иконки и label — `interpolateColor` (`useAnimatedProps` для Ionicons)
+- [x] Жесты: реакция на нажатие (`pressProgress` — scale-down 0.92 через Pressable onPressIn/onPressOut)
+  - Нюанс: мутации shared values в обработчиках требуют `eslint-disable react-hooks/immutability` (ложноположительное правило React Compiler)
 
 Коммит: `feat: animated bubble indicator (Reanimated)`
 
